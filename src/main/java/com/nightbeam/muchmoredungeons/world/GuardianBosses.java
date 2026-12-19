@@ -1,5 +1,6 @@
 package com.nightbeam.muchmoredungeons.world;
 
+import com.nightbeam.muchmoredungeons.MuchMoreDungeons;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -119,10 +120,10 @@ public final class GuardianBosses {
                 }
             }
             if (age % POWER_INTERVAL == 0) {
-                apply(mob, fight.level, POWERS.get(fight.id));
+                guard("power of " + fight.id, () -> apply(mob, fight.level, POWERS.get(fight.id)));
             }
             if (age % SHOT_INTERVAL == 0) {
-                volley(mob, fight.level);
+                guard("volley of " + fight.id, () -> volley(mob, fight.level));
             }
             if (age % HEAL_INTERVAL == 0 && mob.getHealth() < mob.getMaxHealth()) {
                 mob.heal(2.0F);
@@ -185,7 +186,9 @@ public final class GuardianBosses {
         if (target == null) {
             return;
         }
-        Arrow arrow = new Arrow(level, mob, new ItemStack(Items.ARROW), ItemStack.EMPTY);
+        ItemStack weapon = mob.getMainHandItem();
+        Arrow arrow = new Arrow(level, mob, new ItemStack(Items.ARROW),
+                weapon.isEmpty() ? new ItemStack(Items.BOW) : weapon);
         arrow.setPos(mob.getX(), mob.getEyeY() - 0.1, mob.getZ());
         Vec3 direction = target.getEyePosition().subtract(arrow.position()).normalize();
         arrow.shoot(direction.x, direction.y, direction.z, 1.8F, 3.0F);
@@ -209,6 +212,15 @@ public final class GuardianBosses {
             if (power.ignite()) {
                 player.igniteForSeconds(3.0F);
             }
+        }
+    }
+
+    /** Runs one boss action; a broken power must never take the server down. */
+    private static void guard(String what, Runnable action) {
+        try {
+            action.run();
+        } catch (RuntimeException e) {
+            MuchMoreDungeons.LOG.warn("Guardian {} failed", what, e);
         }
     }
 
