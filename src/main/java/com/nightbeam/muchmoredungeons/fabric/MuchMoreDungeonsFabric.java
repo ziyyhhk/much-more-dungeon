@@ -4,12 +4,15 @@ import com.nightbeam.muchmoredungeons.MuchMoreDungeons;
 import com.nightbeam.muchmoredungeons.command.DungeonsCommand;
 import com.nightbeam.muchmoredungeons.platform.Platform;
 import com.nightbeam.muchmoredungeons.platform.Registrar;
+import com.nightbeam.muchmoredungeons.world.GuardianBosses;
 import com.nightbeam.muchmoredungeons.world.Guardians;
 import java.nio.file.Path;
 import java.util.function.Supplier;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,7 +23,12 @@ public final class MuchMoreDungeonsFabric implements ModInitializer {
     public void onInitialize() {
         MuchMoreDungeons.init(new FabricPlatform(), new FabricRegistrar());
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> DungeonsCommand.register(dispatcher));
-        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> Guardians.restoreWeapon(entity));
+        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+            Guardians.restoreWeapon(entity);
+            GuardianBosses.onEntityLoad(entity);
+        });
+        ServerTickEvents.END_SERVER_TICK.register(server -> GuardianBosses.tick());
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> GuardianBosses.clear());
     }
 
     private static final class FabricRegistrar implements Registrar {
