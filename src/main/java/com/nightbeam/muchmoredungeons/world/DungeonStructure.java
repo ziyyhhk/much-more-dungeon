@@ -22,7 +22,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * spacing and spawn overrides come from the structure and structure set JSON files.
  */
 public class DungeonStructure extends Structure {
-    private static final int SAMPLES = 4;
+    /** Height samples per side over the footprint: corners only, cheap enough for a 2-core server. */
+    private static final int SAMPLES = 2;
 
     private final Dungeon dungeon;
 
