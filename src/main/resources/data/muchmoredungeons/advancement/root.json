@@ -1,0 +1,195 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": {
+      "translate": "advancements.muchmoredungeons.root.title",
+      "fallback": "Much More Dungeons"
+    },
+    "description": {
+      "translate": "advancements.muchmoredungeons.root.description",
+      "fallback": "Find one of the dungeons and follow its treasure map"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "background": "minecraft:block/mossy_stone_bricks"
+  },
+  "criteria": {
+    "outdoor_villa": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "muchmoredungeons:outdoor_villa"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tower_dungeon": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "muchmoredungeons:tower_dungeon"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "dungeon_t2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "muchmoredungeons:dungeon_t2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "soulfire_crypt": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "muchmoredungeons:soulfire_crypt"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "catacombs": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "muchmoredungeons:catacombs"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "sandstone_tomb": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "muchmoredungeons:sandstone_tomb"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "overgrown_warrens": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "muchmoredungeons:overgrown_warrens"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "frost_vaults": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "muchmoredungeons:frost_vaults"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "deepslate_halls": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "muchmoredungeons:deepslate_halls"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "nether_bastille": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "muchmoredungeons:nether_bastille"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "outdoor_villa",
+      "tower_dungeon",
+      "dungeon_t2",
+      "soulfire_crypt",
+      "catacombs",
+      "sandstone_tomb",
+      "overgrown_warrens",
+      "frost_vaults",
+      "deepslate_halls",
+      "nether_bastille"
+    ]
+  ]
+}
